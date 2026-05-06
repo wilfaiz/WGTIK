@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Posture Checker</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family: "Poppins", sans-serif;
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:
+                radial-gradient(circle at top left, #1e293b, #0f172a 60%);
+            color:white;
+            overflow:hidden;
+            padding:20px;
+        }
+
+        .container{
+            width:100%;
+            max-width:1100px;
+            display:grid;
+            grid-template-columns: 1fr 420px;
+            gap:30px;
+            align-items:center;
+        }
+
+        .left-panel{
+            display:flex;
+            flex-direction:column;
+            gap:20px;
+        }
+
+        .title{
+            font-size:42px;
+            font-weight:700;
+            line-height:1.2;
+        }
+
+        .title span{
+            color:#38bdf8;
+        }
+
+        .subtitle{
+            color:#cbd5e1;
+            line-height:1.8;
+            font-size:16px;
+        }
+
+        .features{
+            display:flex;
+            gap:15px;
+            flex-wrap:wrap;
+        }
+
+        .feature-card{
+            background:rgba(255,255,255,0.06);
+            border:1px solid rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            padding:15px 18px;
+            border-radius:16px;
+            min-width:150px;
+        }
+
+        .feature-card h3{
+            font-size:15px;
+            margin-bottom:5px;
+        }
+
+        .feature-card p{
+            font-size:13px;
+            color:#cbd5e1;
+        }
+
+        .right-panel{
+            background:rgba(255,255,255,0.08);
+            border:1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(14px);
+            border-radius:28px;
+            padding:25px;
+            box-shadow:
+                0 10px 40px rgba(0,0,0,0.4);
+        }
+
+        .camera-header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:18px;
+        }
+
+        .camera-header h2{
+            font-size:20px;
+        }
+
+        .status-dot{
+            width:12px;
+            height:12px;
+            border-radius:50%;
+            background:#64748b;
+        }
+
+        .camera-box{
+            position:relative;
+            overflow:hidden;
+            border-radius:22px;
+            background:black;
+            border:2px solid rgba(255,255,255,0.08);
+        }
+
+        canvas{
+            width:100%;
+            display:block;
+        }
+
+        #label-container{
+            margin-top:18px;
+            padding:18px;
+            border-radius:18px;
+            text-align:center;
+            font-weight:600;
+            font-size:18px;
+            transition:0.3s ease;
+        }
+
+        .standby{
+            background:#334155;
+        }
+
+        .normal{
+            background:linear-gradient(135deg,#16a34a,#22c55e);
+        }
+
+        .bungkuk{
+            background:linear-gradient(135deg,#f59e0b,#fbbf24);
+            color:#111827 !important;
+        }
+
+        .terlaludekat{
+            background:linear-gradient(135deg,#dc2626,#ef4444);
+        }
+
+        #start-btn{
+            width:100%;
+            margin-top:20px;
+            border:none;
+            padding:16px;
+            border-radius:18px;
+            font-size:16px;
+            font-weight:600;
+            cursor:pointer;
+            background:linear-gradient(135deg,#0ea5e9,#38bdf8);
+            color:white;
+            transition:0.3s ease;
+        }
+
+        #start-btn:hover{
+            transform:translateY(-2px);
+            box-shadow:0 10px 25px rgba(14,165,233,0.4);
+        }
+
+        .tips{
+            margin-top:20px;
+            padding:18px;
+            border-radius:18px;
+            background:rgba(255,255,255,0.05);
+            color:#cbd5e1;
+            font-size:14px;
+            line-height:1.7;
+        }
+
+        .tips ul{
+            margin-left:18px;
+            margin-top:8px;
+        }
+
+        @media(max-width:900px){
+            .container{
+                grid-template-columns:1fr;
+            }
+
+            .title{
+                font-size:32px;
+                text-align:center;
+            }
+
+            .subtitle{
+                text-align:center;
+            }
+
+            .features{
+                justify-content:center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left-panel">
+
+        <div>
+            <h1 class="title">
+                Smart <span>Posture Checker</span>
+            </h1>
+
+            <p class="subtitle">
+                Sistem pendeteksi postur duduk berbasis AI untuk membantu menjaga posisi tubuh tetap ideal saat belajar maupun bekerja.
+            </p>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <h3>Realtime AI</h3>
+                <p>Deteksi postur langsung dari kamera.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Pose Tracking</h3>
+                <p>Mendeteksi kerangka tubuh otomatis.</p>
+            </div>
+        </div>
+
+        <div class="tips">
+            <strong>Tips Postur Duduk:</strong>
+            <ul>
+                <li>Duduk tegak dengan bahu rileks</li>
+                <li>Jaga jarak mata dengan monitor</li>
+                <li>Posisikan layar sejajar mata</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="right-panel">
+
+        <div class="camera-header">
+            <h2>Kamera AI</h2>
+            <div class="status-dot" id="status-dot"></div>
+        </div>
+
+        <div class="camera-box">
+            <canvas id="canvas"></canvas>
+        </div>
+
+        <div id="label-container" class="standby">
+            Kamera Belum Aktif
+        </div>
+
+        <button id="start-btn" onclick="init()">
+            Aktifkan Kamera
+        </button>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/pose@0.8/dist/teachablemachine-pose.min.js"></script>
+
+<script>
+
+    const URL = "https://teachablemachine.withgoogle.com/models/bsc2_-vUS/";
+
+    let model, webcam, ctx, labelContainer, maxPredictions;
+
+    async function init() {
+
+        const btn = document.getElementById("start-btn");
+        const dot = document.getElementById("status-dot");
+
+        btn.innerText = "Memuat AI...";
+        btn.disabled = true;
+
+        const modelURL = URL + "model.json";
+        const metadataURL = URL + "metadata.json";
+
+        model = await tmPose.load(modelURL, metadataURL);
+        maxPredictions = model.getTotalClasses();
+
+        const size = 400;
+        const flip = true;
+
+        webcam = new tmPose.Webcam(size, size, flip);
+
+        try{
+
+            await webcam.setup();
+            await webcam.play();
+
+            window.requestAnimationFrame(loop);
+
+            const canvas = document.getElementById("canvas");
+
+            canvas.width = size;
+            canvas.height = size;
+
+            ctx = canvas.getContext("2d");
+
+            labelContainer = document.getElementById("label-container");
+
+            btn.style.display = "none";
+
+            dot.style.background = "#22c55e";
+
+        }catch(error){
+
+            alert("Gagal mengakses kamera.");
+
+            btn.innerText = "Aktifkan Kamera";
+            btn.disabled = false;
+        }
+    }
+
+    async function loop(timestamp){
+
+        webcam.update();
+
+        await predict();
+
+        window.requestAnimationFrame(loop);
+    }
+
+    async function predict(){
+
+        const { pose, posenetOutput } =
+            await model.estimatePose(webcam.canvas);
+
+        const prediction =
+            await model.predict(posenetOutput);
+
+        let highestProb = 0;
+        let bestClass = "";
+
+        for(let i = 0; i < maxPredictions; i++){
+
+            if(prediction[i].probability > highestProb){
+
+                highestProb = prediction[i].probability;
+                bestClass = prediction[i].className;
+            }
+        }
+
+        labelContainer.className = "";
+
+        if(bestClass === "normal"){
+
+            labelContainer.innerHTML =
+                "✅ Postur Bagus! Pertahankan.";
+
+            labelContainer.classList.add("normal");
+
+        }
+        else if(bestClass === "bungkuk"){
+
+            labelContainer.innerHTML =
+                "⚠️ Jangan Bungkuk! Tegakkan badan.";
+
+            labelContainer.classList.add("bungkuk");
+
+        }
+        else if(bestClass === "terlaludekat"){
+
+            labelContainer.innerHTML =
+                "🛑 Terlalu Dekat! Mundur sedikit.";
+
+            labelContainer.classList.add("terlaludekat");
+        }
+
+        drawPose(pose);
+    }
+
+    function drawPose(pose){
+
+        if(webcam.canvas){
+
+            ctx.drawImage(webcam.canvas, 0, 0);
+
+            if(pose){
+
+                const minPartConfidence = 0.5;
+
+                tmPose.drawKeypoints(
+                    pose.keypoints,
+                    minPartConfidence,
+                    ctx
+                );
+
+                tmPose.drawSkeleton(
+                    pose.keypoints,
+                    minPartConfidence,
+                    ctx
+                );
+            }
+        }
+    }
+
+</script>
+
+</body>
+</html>
